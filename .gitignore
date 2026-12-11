@@ -1,0 +1,8 @@
+/target
+*.min.*
+
+/.build/
+/dist/
+__pycache__/
+*.pyc
+to work with

@@ -1,0 +1,61 @@
+[package]
+name = "minifyall"
+version = "0.4.7"
+edition = "2021"
+
+[[bin]]
+name = "MinifyAll"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+rayon = "1"
+clap = { version = "4", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+quick-xml = "0.42"
+toml = "1.2"
+zip = { version = "9.9", default-features = false, features = ["aes-crypto", "bzip2", "deflate-flate2", "time", "zstd"] }
+tar = "0.4"
+flate2 = "1"
+tempfile = "3"
+sevenz-rust2 = { version = "0.27", default-features = false, features = ["compress"] }
+csv = "1"
+bzip2 = "0.6"
+xz2 = { version = "0.1", features = ["static"] }
+zstd = "0.14"
+brotli = "9.1"
+minify-js = "0.6"
+lightningcss = { version = "1.0.0-alpha.70", default-features = false }
+minify-html = "0.18"
+json5 = "1.3"
+zopfli = "0.8"
+lopdf = { version = "0.47", default-features = false }
+
+oxipng = { version = "10.2.1", default-features = false, features = ["parallel", "zopfli"] }
+
+encoding_rs = "0.8"
+
+png = "0.18"
+parse-js = "0.24"
+html5ever = "0.40"
+markup5ever_rcdom = "0.40"
+
+base64 = "0.23"
+data-encoding = "2"
+sha2 = "0.11"
+libjpeg-turbo-rs = "0.10"
+weezl = "0.2"
+tree-sitter = "0.27"
+tree-sitter-bash = "0.25"
+tree-sitter-lua = "0.5"
+
+[profile.release]
+overflow-checks = true
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# Codec panics are handled per input by guard::run.
+panic = "unwind"
+strip = true
+debug = false
+incremental = false
